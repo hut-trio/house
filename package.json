@@ -1,0 +1,51 @@
+{
+  "name": "house",
+  "version": "0.5.0",
+  "type": "module",
+  "description": "一间别人装得起来的 agent 小屋：一套内核（CLI）+ 手机门面，文件就是状态，界面只是视图。",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "agent",
+    "multi-agent",
+    "memory",
+    "local-first",
+    "nodejs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hut-trio/house.git"
+  },
+  "homepage": "https://github.com/hut-trio/house#readme",
+  "bugs": {
+    "url": "https://github.com/hut-trio/house/issues"
+  },
+  "bin": {
+    "house": "core/boot.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "core/",
+    "ui/",
+    "adapters/",
+    "vendor/",
+    "docs/",
+    "demo/",
+    "test/smoke.test.mjs",
+    "test/web-mobile.mjs",
+    "test/run-mobile.mjs",
+    "INSTALL.md",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "scripts": {
+    "init": "node core/boot.mjs init",
+    "status": "node core/boot.mjs status",
+    "doctor": "node core/boot.mjs doctor",
+    "test": "node --test test/smoke.test.mjs",
+    "test:mobile": "node test/run-mobile.mjs",
+    "pack:dry": "npm pack --dry-run"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "house.schema.json",
+  "house": {
+    "name": "小屋-demo",
+    "port": 5199,
+    "timezone": "Asia/Shanghai"
+  },
+  "memory": {
+    "root": "data/memory",
+    "drawers": [
+      "facts",
+      "pending",
+      "episodes",
+      "journal"
+    ]
+  },
+  "channels": {
+    "web": {
+      "type": "builtin-web"
+    },
+    "cli": {
+      "type": "stdio"
+    }
+  },
+  "scheduler": {
+    "backend": "auto"
+  },
+  "model": {
+    "default": "local",
+    "providers": {
+      "local": {
+        "type": "openai-compatible",
+        "baseURL": "http://127.0.0.1:8095/v1",
+        "model": "local",
+        "apiKey": "",
+        "maxTokens": 400,
+        "timeoutMs": 90000,
+        "thinking": false
+      }
+    },
+    "contextChars": 2600,
+    "maxReplyChars": 240
+  },
+  "agents": [
+    {
+      "id": "kite",
+      "name": "小风",
+      "role": "值班",
+      "channels": [
+        "web",
+        "cli"
+      ],
+      "model": "default",
+      "schedule": [
+        {
+          "name": "早安",
+          "when": "07:30",
+          "prompt": "看一眼昨天留下的事，挑一件今天要做的"
+        }
+      ]
+    },
+    {
+      "id": "luna",
+      "name": "小露",
+      "role": "陪聊",
+      "channels": [
+        "web"
+      ],
+      "model": "default"
+    }
+  ]
+}

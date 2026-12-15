@@ -1,0 +1,327 @@
+/* 网页门面的样式：只给 ui/web 用，不 import core 里的任何东西。
+   两条硬约束（手机 375px 起）：
+   1. 页面本身不许横向滚动 —— 宽度一律 100%/min-width:0，长串用 anywhere 折行；
+   2. 输入框不许被键盘顶出屏幕 —— 整页是一个 100dvh 的弹性列，只有中间那段滚，
+      输入条始终在文档流最底部；键盘弹出时 JS 用 visualViewport 把高度换成可视高度。 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #1b1d22;
+  --muted: rgba(27, 29, 34, .55);
+  --line: rgba(128, 128, 128, .22);
+  --soft: rgba(128, 128, 128, .10);
+  --me: rgba(80, 140, 255, .14);
+  --you: rgba(128, 128, 128, .14);
+  --accent: #4a7dff;
+  --accent-fg: #ffffff;
+  --radius: .6rem;
+  --wrap: 44rem;
+  --tap: 2.75rem; /* 44px，手指能点中 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --fg: #e8eaf0;
+    --muted: rgba(232, 234, 240, .55);
+    --line: rgba(200, 205, 220, .18);
+    --soft: rgba(200, 205, 220, .10);
+    --me: rgba(90, 150, 255, .20);
+    --you: rgba(200, 205, 220, .12);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;               /* 兜底：任何一处算错都不让整页横着晃 */
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font: 15px/1.75 ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 一屏高的弹性列：顶栏 / 滚动区 / 输入条 */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-h, 100dvh);   /* 键盘弹出时的可视高度，由 app.js 写入 */
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 1.1rem;
+  min-width: 0;
+}
+
+.top {
+  flex: none;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.top h1 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0 0 .1rem;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+
+.muted code {
+  font-size: .95em;
+  padding: 0 .25rem;
+  border-radius: .25rem;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.scroller {
+  flex: 1 1 auto;
+  min-height: 0;                  /* 关键：否则 flex 子项不肯缩，底部输入条会被顶出去 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: 1rem;
+}
+
+.scroller > .wrap { padding-top: .9rem; padding-bottom: 1rem; }
+
+.log { display: flex; flex-direction: column; gap: .55rem; }
+
+.log:empty::before {
+  content: "下面说一句试试——说出去的话会过出口闸，然后记进 journal。";
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: .55rem .8rem;
+  border-radius: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.bubble .who {
+  font-size: .72rem;
+  color: var(--muted);
+  margin-bottom: .1rem;
+}
+
+.bubble .body { white-space: pre-wrap; }
+
+.bubble.me {
+  align-self: flex-end;
+  background: var(--me);
+  border-bottom-right-radius: .2rem;
+}
+
+.bubble.you {
+  align-self: flex-start;
+  background: var(--you);
+  border-bottom-left-radius: .2rem;
+}
+
+.bubble.err .body { color: #d9534f; }
+
+.panel {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  padding-top: .4rem;
+}
+
+.panel > summary {
+  cursor: pointer;
+  padding: .55rem 0;
+  font-size: .9rem;
+  color: var(--muted);
+  list-style-position: inside;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+
+.panel > summary::-webkit-details-marker { color: var(--muted); }
+
+table.roster {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .3rem 0 .8rem;
+  font-size: .88rem;
+  table-layout: fixed;
+}
+
+table.roster th,
+table.roster td {
+  text-align: left;
+  padding: .4rem .45rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+table.roster th { color: var(--muted); font-weight: 500; font-size: .8rem; }
+
+.sub {
+  font-size: .95rem;
+  margin: 1rem 0 .35rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+pre.persona {
+  margin: 0;
+  padding: .7rem .8rem;
+  border-radius: var(--radius);
+  background: var(--soft);
+  font: inherit;
+  font-size: .85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 输入条：始终在文档流里（不用 position:fixed），键盘一挤就跟着上移 */
+.composer {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom));
+}
+
+.composer .inner {
+  display: flex;
+  gap: .5rem;
+  align-items: stretch;
+}
+
+.composer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--tap);
+  padding: 0 .75rem;
+  font: inherit;
+  font-size: 16px;                /* < 16px 时 iOS 会自动放大页面 */
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, .4);
+  border-radius: var(--radius);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.composer input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.composer button {
+  flex: none;
+  min-width: 4.2rem;
+  height: var(--tap);
+  padding: 0 1rem;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--accent-fg);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.composer button:disabled { opacity: .5; cursor: default; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 窄屏（手机）：表格改成竖排卡片，六列不再挤成一条横着的长表格 ── */
+@media (max-width: 34rem) {
+  .wrap { padding: 0 .85rem; }
+
+  .top h1 { font-size: 1.1rem; }
+
+  .bubble { max-width: 88%; }
+
+  table.roster { table-layout: auto; }
+
+  table.roster thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table.roster tbody { display: block; }
+
+  table.roster tr {
+    display: block;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.roster td {
+    display: flex;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .12rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  table.roster td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--muted);
+    font-size: .78rem;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* 很矮的横屏（比如手机横过来 375×~300）：顶栏收紧，别把对话区挤没 */
+@media (max-height: 26rem) {
+  .top { padding-top: .4rem; padding-bottom: .3rem; }
+  .top .muted { display: none; }
+}

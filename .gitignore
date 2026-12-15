@@ -1,0 +1,12 @@
+node_modules/
+*.tmp
+.DS_Store
+*.tgz
+dist/
+*.zip
+.serve-out.log
+.serve-err.log
+.env
+/house.json
+/myhouse/
+

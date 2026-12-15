@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4a7dff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<title>{{title}}</title>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="wrap">
+      <h1>{{houseName}}</h1>
+      <p class="muted">这一页读的就是 <code>{{memoryRoot}}</code>，没有第二份数据。</p>
+    </div>
+  </header>
+
+  <main class="scroller" id="scroller">
+    <div class="wrap">
+      <div id="log" class="log" aria-live="polite" aria-label="对话"></div>
+
+      <details class="panel" id="panel" open>
+        <summary>这间屋现在住着谁</summary>
+        <table class="roster">
+          <thead>
+            <tr><th>谁</th><th>id</th><th>角色</th><th>事实</th><th>待确认</th><th>原话</th></tr>
+          </thead>
+          <tbody>
+{{rows}}
+          </tbody>
+        </table>
+        <h2 class="sub">{{agentName}} 的人设</h2>
+        <pre class="persona">{{persona}}</pre>
+      </details>
+    </div>
+  </main>
+
+  <form class="composer" id="f" autocomplete="off">
+    <div class="wrap inner">
+      <label class="sr" for="q">说一句话</label>
+      <input id="q" name="q" type="text" enterkeyhint="send" autocomplete="off"
+             autocapitalize="sentences" spellcheck="false" placeholder="跟 {{agentName}} 说一句…">
+      <button id="go" type="submit">发送</button>
+    </div>
+  </form>
+
+</div>
+
+<script type="application/json" id="house-boot">{{boot}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

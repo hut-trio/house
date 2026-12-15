@@ -1,0 +1,39 @@
+{
+  "name": "outbound-guard",
+  "version": "0.1.4",
+  "description": "Outbound message guard for multi-agent chat: group text/sticker only, no local paths / phone / QQ / LAN addresses, intimacy scoped to owner DM, no soliciting. Rule layer is a pure function; owner identity comes from the shared-guard base.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/outbound-guard.mjs",
+  "bin": {
+    "outbound-check": "bin/check.mjs"
+  },
+  "exports": {
+    ".": "./src/outbound-guard.mjs",
+    "./adapter": "./src/adapter.mjs"
+  },
+  "scripts": {
+    "test": "node test/outbound-guard.test.mjs && node test/adapter.test.mjs && node test/check.test.mjs",
+    "demo": "node demo/demo.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src",
+    "bin",
+    "test",
+    "demo",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "multi-agent",
+    "outbound",
+    "guard",
+    "policy",
+    "privacy",
+    "chat"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "channels": {
+    "group": { "channel": "group", "profile": "internal" },
+    "dm": { "channel": "dm", "profile": "strict" },
+    "comment": { "channel": "comment", "profile": "strict" }
+  },
+  "ownerWhitelist": "./owner.example.json",
+  "extraRules": [
+    { "id": "X-NO-SECRET", "pattern": "(api[_-]?key|secret|token)\\s*[:=]", "flags": "i", "why": "不许贴密钥" }
+  ]
+}
